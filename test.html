@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warkop Don Moriz - Minimalis (Dark Mode)</title>
+    <!-- ----------------------------------------------------- -->
+    <!-- START: Pemuatan Eksternal CSS (Tailwind) -->
+    <!-- ----------------------------------------------------- -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- ----------------------------------------------------- -->
+    <!-- START: KODE CSS KUSTOM ANDA (untuk dipisahkan ke style.css) -->
+    <!-- ----------------------------------------------------- -->
+    <style>
+        /* --- A. Konfigurasi Dasar (Dark Mode) --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a; /* Latar belakang Hitam/Dark Mode */
+            color: #fcfcfc; /* Teks putih terang */
+        }
+        .menu-img {
+            /* Pastikan gambar menu memiliki rasio aspek yang sama */
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+        .gallery-img {
+            /* Memastikan rasio 1:1 untuk galeri */
+            aspect-ratio: 1 / 1; 
+            object-fit: cover;
+        }
+
+        /* --- C. Efek Glassmorphism Header Kustom (#1F1F1F, 70% opacity) --- */
+        .header-glass-custom {
+            /* Warna #1f1f1f (RGB 31, 31, 31) dengan 70% opacity */
+            background-color: rgba(31, 31, 31, 0.7); 
+        }
+
+        /* --- D. Animasi Link Navigasi --- */
+        .animated-link {
+            transition: color 0.3s ease, transform 0.1s ease;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .animated-link:hover {
+            color: #ffffff; /* Warna hover putih penuh */
+        }
+        .animated-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: #ffffff; /* Garis bawah putih */
+            transition: width 0.3s ease;
+        }
+        .animated-link:hover::after {
+            width: 100%;
+        }
+
+        /* --- E. Efek Kartu & Tombol (Disesuaikan untuk Dark Mode) --- */
+        /* Tombol Primary: Dibalik (Putih dengan Teks Hitam) */
+        .btn-primary-inverted {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 2px 5px rgba(255, 255, 255, 0.15); 
+        }
+        .btn-primary-inverted:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.25); 
+            opacity: 0.95;
+        }
+        
+        /* Kartu Menu */
+        .card-effect {
+            transition: transform 0.2s ease-out;
+            border: 1px solid #444444; 
+            background-color: #1f1f1f; 
+        }
+        .card-effect:hover {
+            transform: scale(1.01); 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+        }
+        
+        /* Lokasi Box */
+        .location-box {
+            background-color: #1f1f1f;
+        }
+
+        /* --- F. Efek Cahaya Bundar pada Logo Utama --- */
+        .logo-glow {
+            /* offset-x | offset-y | blur-radius | spread-radius | color */
+            /* Memberikan efek halo cahaya putih yang sempurna pada elemen bundar */
+            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.4); 
+        }
+    </style>
+    <!-- ----------------------------------------------------- -->
+    <!-- END: KODE CSS KUSTOM ANDA -->
+    <!-- ----------------------------------------------------- -->
+</head>
+<body class="min-h-screen">
+
+    <!-- Header / Bingkai Logo (GLASSMORPHISM / KACA BURAM KUSTOM #1F1F1F) -->
+    <header class="sticky top-0 z-50 border-b border-gray-800 header-glass-custom backdrop-blur-md">
+        
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center relative z-20">
+            
+            <!-- Logo Area Sederhana (Logo kecil di header) -->
+            <div class="w-16 h-16 p-1 rounded-md">
+                <img src="https://files.catbox.moe/j7v73n.gif" alt="Logo Warkop Don Moriz" class="w-full h-full object-contain">
+            </div>
+            
+            <!-- Navigasi Desktop (SUDAH DIURUTKAN) -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="#tentang" class="animated-link text-white/90 nav-link">Tentang Kami</a>
+                <a href="#galeri" class="animated-link text-white/90 nav-link">Galeri</a>
+                <a href="#menu" class="animated-link text-white/90 nav-link">Menu</a>
+                <a href="#lokasi" class="animated-link text-white/90 nav-link">Lokasi</a>
+                <a href="#sosial-media" class="animated-link text-white/90 nav-link">Sosial Media</a> 
+                <a href="#kontak" class="animated-link text-white/90 nav-link">Kontak</a>
+            </nav>
+
+            <!-- Tombol Hamburger (Mobile) -->
+            <button id="menu-button" class="md:hidden p-2 rounded-full hover:bg-neutral-800 transition duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Dropdown Menu Mobile (SUDAH DIURUTKAN) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 border-t border-gray-800 py-2 relative z-20">
+            <div class="flex flex-col space-y-1 px-4 text-center text-sm font-medium">
+                <a href="#tentang" class="animated-link py-2 text-white/90 hover:bg-neutral-900 nav-link">Tentang Kami</a>
+                <a href="#galeri" class="animated-link py-2 text-white/90 hover:bg-neutral-900 nav-link">Galeri</a>
+                <a href="#menu" class="animated-link py-2 text-white/90 hover:bg-neutral-900 nav-link">Menu</a>
+                <a href="#lokasi" class="animated-link py-2 text-white/90 hover:bg-neutral-900 nav-link">Lokasi</a>
+                <a href="#sosial-media" class="animated-link py-2 text-white/90 hover:bg-neutral-900 nav-link">Sosial Media</a> 
+                <a href="#kontak" class="animated-link py-2 text-white/90 hover:bg-neutral-900 nav-link">Kontak</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto pt-4 pb-16 px-4">
+        
+        <!-- Bagian Hero / Sambutan -->
+        <section class="text-center py-16 md:py-20 space-y-4">
+            
+            <!-- LOGO UTAMA DI TENGAH (BERBINGKAI DAN EFEK CAHAYA BUNDAR KUSTOM) -->
+            <img 
+                src="https://files.catbox.moe/iic0b0.png" 
+                alt="Logo Warkop Don Moriz" 
+                class="w-24 h-24 mx-auto object-contain mb-2 
+                       rounded-full border-2 border-white 
+                       logo-glow
+                       transition-transform duration-300 hover:scale-105"
+            >
+
+            <!-- Judul Utama: Lebih besar (5xl/7xl) dan lebih tebal (font-extrabold) -->
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white/90 animate-fade-in">
+                WARKOP DON MORIZ
+            </h1>
+            <p class="text-base md:text-lg text-white/70 max-w-xl mx-auto">
+                Elegansi dalam kesederhanaan. Nikmati setiap tegukan dalam suasana yang tenang dan berkelas.
+            </p>
+            <!-- Tombol Utama dibalik: Putih dengan teks Hitam -->
+            <a href="#menu" class="inline-block mt-4 px-6 py-2 bg-white text-black text-xs uppercase tracking-widest font-semibold rounded-md btn-primary-inverted nav-link">
+                Jelajahi Menu
+            </a>
+        </section>
+
+        <!-- Bagian Tentang Kami -->
+        <section id="tentang" class="py-10 md:py-14 border-t border-b border-gray-700 space-y-6">
+            <h2 class="text-2xl font-light text-center mb-8">Tentang Kami</h2>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <!-- GANTI URL INI DENGAN GAMBAR INTERIOR/SUASANA ANDA -->
+                    <img src="https://files.catbox.moe/ze138n.png" onerror="this.onerror=null; this.src='https://placehold.co/600x400/333333/ffffff?text=Suasana+Warkop+Don+Moriz';" alt="Interior Warung Kopi" class="w-full rounded-md menu-img border border-gray-700">
+                </div>
+                <div class="space-y-3 text-white/70 text-base">
+                    <p>Warkop Don Moriz lahir dari kecintaan pada minimalisme dan kualitas biji kopi terbaik. Kami percaya bahwa kopi yang hebat tidak membutuhkan keramaian, hanya perhatian pada detail dan suasana yang mendukung untuk refleksi.</p>
+                    <p>Setiap cangkir diseduh dengan presisi, memastikan Anda mendapatkan pengalaman rasa yang kaya dan konsisten. Kami menantikan kedatangan Anda untuk berbagi cerita dan ketenangan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Galeri Foto (9 Slot) - POSISI BARU -->
+        <section id="galeri" class="py-10 md:py-14 border-t border-gray-700">
+            <h2 class="text-2xl font-light text-center mb-10">Galeri Suasana</h2>
+            <div class="grid grid-cols-3 gap-2">
+                <!-- Slot 1 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/nfpluz.jpg" alt="Galeri Foto 1" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 2 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/3s7zlx.jpg" alt="Galeri Foto 2" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 3 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/ttd1dm.jpg" alt="Galeri Foto 3" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 4 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/lzv85m.jpg" alt="Galeri Foto 4" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 5 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/70gng8.jpg" alt="Galeri Foto 5" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 6 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/weox53.jpg" alt="Galeri Foto 6" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 7 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/u766i3.jpg" alt="Galeri Foto 7" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 8 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/0w3bnb.jpg" alt="Galeri Foto 8" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+                <!-- Slot 9 -->
+                <div class="overflow-hidden rounded-md group">
+                    <img src="https://files.catbox.moe/6lx6pq.jpg" alt="Galeri Foto 9" class="w-full h-full gallery-img object-cover transition duration-300 group-hover:scale-105 border border-gray-800">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Detail Tambahan: Filosofi Ruang (Sama seperti Tentang Kami) - BARU -->
+        <section id="detail-tambahan" class="py-10 md:py-14 border-t border-b border-gray-700 space-y-6">
+            <h2 class="text-2xl font-light text-center mb-8">Filosofi Ruang</h2>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="md:order-last"> <!-- Pindah Gambar ke Kanan di Desktop -->
+                    <!-- GANTI URL INI DENGAN GAMBAR DETAIL RUANGAN/ARTWORK ANDA -->
+                    <img src="https://files.catbox.moe/7dv369.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/333333/ffffff?text=Spot+Foto+Premium';" alt="Spot Foto Premium" class="w-full rounded-md menu-img border border-gray-700">
+                </div>
+                <div class="space-y-3 text-white/70 text-base md:order-first"> <!-- Pindah Teks ke Kiri di Desktop -->
+                    <p>Kami merancang setiap sudut Warkop Don Moriz sebagai ruang yang mengundang ketenangan dan inspirasi. Pencahayaan lembut, material alami, dan penataan yang minimalis menciptakan suasana yang sempurna untuk bekerja, membaca, atau sekadar menikmati waktu sejenak.</p>
+                    <p>Area ini dirancang khusus untuk memberikan kenyamanan maksimal bagi para pengunjung yang mencari pelarian dari hiruk pikuk kota. Datang dan rasakan perbedaannya sendiri.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bagian Menu Unggulan - POSISI BARU -->
+        <section id="menu" class="py-10 md:py-14 border-t border-gray-700">
+            <h2 class="text-2xl font-light text-center mb-10">Menu Pilihan</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Item Menu 1 (Espresso) -->
+                <div class="card-effect p-5 rounded-md space-y-2 text-center">
+                    <!-- GANTI URL INI DENGAN GAMBAR PRODUK 1 ANDA -->
+                    <img src="https://files.catbox.moe/ayiph5.png" onerror="this.onerror=null; this.src='https://placehold.co/400x400/555555/ffffff?text=Espresso';" alt="Espresso" class="menu-img w-full rounded-sm mb-3 border border-gray-700">
+                    <h3 class="text-lg font-medium text-white">Espresso Sanger Moriz</h3>
+                    <p class="text-white/60 text-sm">Biji pilihan, 𝙎𝙞𝙣𝙜𝙡𝙚 𝙊𝙧𝙞𝙜𝙞𝙣 dengan 𝙉𝙤𝙩𝙚𝙨 Kopi dan Susu.</p>
+                    <p class="font-bold text-base text-white">Rp 25.000</p>
+                </div>
+
+                <!-- Item Menu 2 (Latte) -->
+                <div class="card-effect p-5 rounded-md space-y-2 text-center">
+                    <!-- GANTI URL INI DENGAN GAMBAR PRODUK 2 ANDA -->
+                    <img src="https://files.catbox.moe/xd18vg.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/555555/ffffff?text=Latte';" alt="Latte" class="menu-img w-full rounded-sm mb-3 border border-gray-700">
+                    <h3 class="text-lg font-medium text-white">Ubiyet</h3>
+                    <p class="text-white/60 text-sm">Bau, jadi sedang kami diskon</p>
+                    <p class="font-bold text-base text-white">Rp ̶0̶̶0̶.̶0̶̶0̶̶0̶</p>
+                </div>
+
+                <!-- Item Menu 3 (Pastry) -->
+                <div class="card-effect p-5 rounded-md space-y-2 text-center">
+                    <!-- GANTI URL INI DENGAN GAMBAR PRODUK 3 ANDA -->
+                    <img src="https://files.catbox.moe/5ti7dv.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/555555/ffffff?text=Pastry';" alt="Pastry" class="menu-img w-full rounded-sm mb-3 border border-gray-700">
+                    <h3 class="text-lg font-medium text-white">Papa</h3>
+                    <p class="text-white/60 text-sm">Papa ganteng.</p>
+                    <p class="font-bold text-base text-white">Rp 999.999.999</p>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Bagian Lokasi -->
+        <section id="lokasi" class="py-10 md:py-14 border-t border-gray-700 text-center space-y-6">
+            <h2 class="text-2xl font-light mb-8">Temukan Kami</h2>
+            <div class="location-box p-6 md:p-8 rounded-md border border-gray-700">
+                <p class="text-lg font-semibold mb-2">Jl. Teuku Nyak Arief, Barabung</p>
+                <p class="text-white/70 mb-5 text-sm">Kecamatan Darussalam, Kota Banda Aceh</p>
+                
+                <!-- Placeholder Peta Interaktif -->
+                <div class="w-full h-56 bg-neutral-800 rounded-sm overflow-hidden flex items-center justify-center text-gray-400 mb-5 border border-gray-600">
+                    © Google
+                </div>
+
+                <!-- LINK GOOGLE MAPS SUDAH DIPERBARUI -->
+                <!-- Tombol Utama dibalik: Putih dengan teks Hitam -->
+                <a href="https://maps.app.goo.gl/NwJiMcnzT3w2NpD36" target="_blank" class="inline-block px-5 py-2 bg-white text-black text-xs uppercase tracking-wider font-medium rounded-full btn-primary-inverted">
+                    Arahkan dengan Google Maps
+                </a>
+            </div>
+        </section>
+        
+        <!-- Bagian Sosial Media -->
+        <section id="sosial-media" class="py-10 md:py-14 border-t border-gray-700 text-center space-y-6">
+            <h2 class="text-2xl font-light mb-8">Ikuti Kami</h2>
+            <div class="flex justify-center space-x-10">
+                
+                <!-- Ikon SVG menggunakan warna 'currentColor' agar mengikuti warna teks putih -->
+                <!-- Instagram Icon (GANTI URL) -->
+                <a href="URL_INSTAGRAM_ANDA" target="_blank" aria-label="Instagram Warkop Don Moriz" class="text-white hover:text-gray-300 transition duration-300 transform hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4.1 0 1 1 12.63 8 4 4.1 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                
+                <!-- Facebook Icon (GANTI URL) -->
+                <a href="URL_FACEBOOK_ANDA" target="_blank" aria-label="Facebook Warkop Don Moriz" class="text-white hover:text-gray-300 transition duration-300 transform hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+                
+                <!-- Twitter/X Icon (GANTI URL) -->
+                <a href="URL_TWITTER_ANDA" target="_blank" aria-label="Twitter Warkop Don Moriz" class="text-white hover:text-gray-300 transition duration-300 transform hover:scale-110">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                </a>
+            </div>
+            <p class="text-sm text-white/60 pt-2">Temukan suasana, cerita, dan penawaran spesial kami setiap hari di media sosial!</p>
+        </section>
+
+        <!-- Bagian Kontak -->
+        <section id="kontak" class="py-10 md:py-14 border-t border-gray-700 text-center space-y-4">
+            <h2 class="text-2xl font-light mb-8">Hubungi Kami</h2>
+            <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-8 text-base font-medium">
+                <!-- NOMOR TELEPON SUDAH DIGANTI DENGAN - -->
+                <div class="text-white/70 hover:text-white transition duration-300">
+                    <span class="font-bold">Telepon:</span> -
+                </div>
+                <!-- EMAIL SUDAH DIGANTI DENGAN - -->
+                <div class="text-white/70 hover:text-white transition duration-300">
+                    <span class="font-bold">Email:</span> -
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-6 mt-12 border-t border-gray-700">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs space-y-1">
+            <p class="tracking-wider">WARKOP DON MORIZ &copy; 2025</p>
+            <p class="text-gray-400">Dev M. Habiburahman. Q.S.Komp</p>
+        </div>
+    </footer>
+
+    <!-- ----------------------------------------------------- -->
+    <!-- START: KODE JAVASCRIPT ANDA -->
+    <!-- ----------------------------------------------------- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const allNavLinks = document.querySelectorAll('a.nav-link'); 
+            
+            // --- 1. Fungsi Smooth Scroll ---
+            const smoothScroll = (e) => {
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start' 
+                    });
+                }
+                
+                // Tutup menu mobile setelah klik
+                if (!mobileMenu.classList.contains('hidden')) {
+                     mobileMenu.classList.add('hidden');
+                }
+            };
+
+            // Tambahkan listener Smooth Scroll ke semua link navigasi
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', smoothScroll);
+            });
+
+            // --- 2. Toggle Menu Mobile ---
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Animasi sederhana pada tombol
+                menuButton.classList.add('scale-90');
+                setTimeout(() => menuButton.classList.remove('scale-90'), 100);
+            });
+
+
+            // --- 3. Animasi Klik pada semua elemen interaktif (feedback sentuh) ---
+            document.querySelectorAll('a, button').forEach(el => {
+                const handleDown = () => {
+                    // Hanya terapkan pada tombol utama yang dibalik
+                    if (el.classList.contains('btn-primary-inverted')) {
+                        el.style.transform = 'translateY(0px)';
+                        el.style.boxShadow = '0 2px 5px rgba(255, 255, 255, 0.15)';
+                    }
+                };
+                const handleUp = () => {
+                    if (el.classList.contains('btn-primary-inverted')) {
+                        el.style.transform = ''; 
+                        el.style.boxShadow = '';
+                    }
+                };
+                
+                el.addEventListener('mousedown', handleDown);
+                el.addEventListener('mouseup', handleUp);
+                el.addEventListener('touchstart', (e) => {
+                    // Mencegah zoom/scroll default pada touch, tapi hanya jika bukan link atau tombol
+                    if (e.target.tagName !== 'A' && e.target.tagName !== 'BUTTON') {
+                        e.preventDefault(); 
+                    }
+                    handleDown();
+                });
+                el.addEventListener('touchend', handleUp);
+            });
+            
+            // --- 4. Efek Fade-in untuk Hero Section ---
+            const heroTitle = document.querySelector('h1.animate-fade-in');
+            if (heroTitle) {
+                heroTitle.style.opacity = 0;
+                let opacity = 0;
+                const fadeInInterval = setInterval(() => {
+                    opacity += 0.05;
+                    heroTitle.style.opacity = opacity;
+                    if (opacity >= 1) {
+                        clearInterval(fadeInInterval);
+                        heroTitle.style.opacity = 1;
+                    }
+                }, 50); // Kecepatan fade-in
+            }
+        });
+    </script>
+    <!-- ----------------------------------------------------- -->
+    <!-- END: KODE JAVASCRIPT ANDA -->
+    <!-- ----------------------------------------------------- -->
+</body>
+</html>
+
