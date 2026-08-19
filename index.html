@@ -1,116 +1,454 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Warkop Don Moriz - Minimalis (Dark Mode)</title>
-    <!-- ----------------------------------------------------- -->
-    <!-- START: Pemuatan Eksternal CSS (Tailwind) -->
-    <!-- ----------------------------------------------------- -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-
-    <!-- ----------------------------------------------------- -->
-    <!-- START: KODE CSS KUSTOM ANDA (untuk dipisahkan ke style.css) -->
-    <!-- ----------------------------------------------------- -->
-    <style>
-        /* --- A. Konfigurasi Dasar (Dark Mode) --- */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #1a1a1a; /* Latar belakang Hitam/Dark Mode */
-            color: #fcfcfc; /* Teks putih terang */
-        }
-        .menu-img {
-            /* Pastikan gambar menu memiliki rasio aspek yang sama */
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-        }
-        .gallery-img {
-            /* Memastikan rasio 1:1 untuk galeri */
-            aspect-ratio: 1 / 1; 
-            object-fit: cover;
-        }
-
-        /* --- C. Efek Glassmorphism Header Kustom (#1F1F1F, 70% opacity) --- */
-        .header-glass-custom {
-            /* Warna #1f1f1f (RGB 31, 31, 31) dengan 70% opacity */
-            background-color: rgba(31, 31, 31, 0.7); 
-        }
-
-        /* --- D. Animasi Link Navigasi --- */
-        .animated-link {
-            transition: color 0.3s ease, transform 0.1s ease;
-            position: relative;
-            padding-bottom: 2px;
-        }
-        .animated-link:hover {
-            color: #ffffff; /* Warna hover putih penuh */
-        }
-        .animated-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1px;
-            bottom: 0;
-            left: 0;
-            background-color: #ffffff; /* Garis bawah putih */
-            transition: width 0.3s ease;
-        }
-        .animated-link:hover::after {
-            width: 100%;
-        }
-
-        /* --- E. Efek Kartu & Tombol (Disesuaikan untuk Dark Mode) --- */
-        /* Tombol Primary: Dibalik (Putih dengan Teks Hitam) */
-        .btn-primary-inverted {
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            box-shadow: 0 2px 5px rgba(255, 255, 255, 0.15); 
-        }
-        .btn-primary-inverted:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.25); 
-            opacity: 0.95;
-        }
-        
-        /* Kartu Menu */
-        .card-effect {
-            transition: transform 0.2s ease-out;
-            border: 1px solid #444444; 
-            background-color: #1f1f1f; 
-        }
-        .card-effect:hover {
-            transform: scale(1.01); 
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
-        }
-        
-        /* Lokasi Box */
-        .location-box {
-            background-color: #1f1f1f;
-        }
-
-        /* --- F. Efek Cahaya Bundar pada Logo Utama --- */
-        .logo-glow {
-            /* offset-x | offset-y | blur-radius | spread-radius | color */
-            /* Memberikan efek halo cahaya putih yang sempurna pada elemen bundar */
-            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.4); 
-        }
-    </style>
-    <!-- ----------------------------------------------------- -->
-    <!-- END: KODE CSS KUSTOM ANDA -->
-    <!-- ----------------------------------------------------- -->
+  <meta charset="UTF-8">
+  <title>BOKEP GENERATOR (GEVAN KONTOL)</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      color: #222;
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .controls {
+      flex: 1;
+      min-width: 280px;
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .preview-area {
+      flex: 2;
+      min-width: 320px;
+      background: #fff;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    input[type="range"], select, input[type="file"] {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+      background: #e0e0e0;
+      border: 1px solid #999;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #d0d0d0;
+    }
+    .btn-rec {
+      background: #ffe0e0;
+      border-color: #cc0000;
+      color: #990000;
+    }
+    .btn-rec:hover {
+      background: #ffd0d0;
+    }
+    canvas {
+      width: 100%;
+      max-height: 550px;
+      background: #000;
+      display: block;
+      border: 1px solid #000;
+    }
+    .info-bar {
+      margin-top: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
 </head>
-<body class="min-h-screen">
+<body>
 
-    <!-- Header / Bingkai Logo (GLASSMORPHISM / KACA BURAM KUSTOM #1F1F1F) -->
-    <header class="sticky top-0 z-50 border-b border-gray-800 header-glass-custom backdrop-blur-md">
+  <h2>Generator Video Matrix</h2>
+  <p style="font-size: 13px; color: #666;">Ubah foto atau video biasa jadi efek hujan kode biner/Matrix beranimasi.</p>
+
+  <div class="container">
+    <div class="controls">
+      <div class="form-group">
+        <label>Upload File (Foto / Video):</label>
+        <input type="file" id="mediaLoader" accept="image/*,video/*">
+      </div>
+
+      <div class="form-group">
+        <label style="color: #0066cc;">Jenis Bentuk Kode (Baru!):</label>
+        <select id="codeType" onchange="updateSettings()">
+          <option value="matrix">Matrix (Katakana / Jepang)</option>
+          <option value="binary">Biner (0 & 1)</option>
+          <option value="hex">Hexadecimal (0-9, A-F)</option>
+          <option value="syntax">Sintaks Koding (if, let, const, fn)</option>
+          <option value="ascii">Simbol ASCII (@, #, %, +)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Gerakan Kamera:</label>
+        <select id="cameraMotion" onchange="updateSettings()">
+          <option value="panZoom">Pan & Zoom Lambat</option>
+          <option value="cctv">Goyang Kamera Handheld / CCTV</option>
+          <option value="glitchBlink">Kedip Glitch Broadcast</option>
+          <option value="static">Diam (Tanpa Gerakan)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tema Warna Video:</label>
+        <select id="videoTheme" onchange="updateSettings()">
+          <option value="matrixGreen">Hijau Matrix Standar</option>
+          <option value="original">Warna Asli Gambar</option>
+          <option value="cyberpunk">Warna Neon (Pink/Biru)</option>
+          <option value="thermal">Thermal / Heatmap</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Kecepatan Hujan Kode:</label>
+        <input type="range" id="rainSpeedSlider" min="1" max="5" value="3" oninput="updateSettings()">
+      </div>
+
+      <div class="form-group">
+        <label>Intensitas Efek Glitch:</label>
+        <input type="range" id="glitchSlider" min="0" max="4" value="1" oninput="updateSettings()">
+      </div>
+
+      <div class="form-group">
+        <label>Ukuran Karakter Matrix:</label>
+        <input type="range" id="matrixSizeSlider" min="6" max="18" value="10" oninput="updateSettings()">
+      </div>
+
+      <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+      <button id="btnRecord" class="btn-rec" onclick="toggleRecording()">● Rekam Hasil Video (.webm)</button>
+    </div>
+
+    <div class="preview-area">
+      <canvas id="videoCanvas"></canvas>
+      <div class="info-bar">
+        Status: <span id="statusText">Stream Berjalan</span> | 
+        Timecode: <span id="timecodeText">00:00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <video id="sourceVideo" style="display:none;" loop muted playsinline></video>
+
+  <script>
+    const canvas = document.getElementById('videoCanvas');
+    const ctx = canvas.getContext('2d');
+    const mediaLoader = document.getElementById('mediaLoader');
+    const sourceVideo = document.getElementById('sourceVideo');
+    const timecodeText = document.getElementById('timecodeText');
+    const statusText = document.getElementById('statusText');
+
+    let currentSource = 'image';
+    let sourceImage = new Image();
+    let rainDrops = [];
+
+    // Daftar Kumpulan Karakter Sesuai Jenis
+    const charSets = {
+      matrix: 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ0123456789ABCDEF',
+      binary: '01',
+      hex: '0123456789ABCDEF',
+      syntax: ['const','let','var','if','return','=>','{}','[]','function','0','1','async','await'],
+      ascii: '@#$%&*+=-:. '
+    };
+
+    let frameCount = 0;
+    let startTime = Date.now();
+    let isRecording = false;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    let panX = 0, panY = 0;
+    let zoomScale = 1.0;
+
+    // Helper untuk ambil karakter berdasarkan jenis pilihan
+    function getRandomChar(type) {
+      const set = charSets[type] || charSets.matrix;
+      if (Array.isArray(set)) {
+        return set[Math.floor(Math.random() * set.length)];
+      }
+      return set[Math.floor(Math.random() * set.length)];
+    }
+
+    // Load gambar default
+    function loadDefaultImage() {
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = 500;
+      tempCanvas.height = 600;
+      const tCtx = tempCanvas.getContext('2d');
+
+      tCtx.fillStyle = '#080a10';
+      tCtx.fillRect(0, 0, 500, 600);
+
+      tCtx.fillStyle = '#eab308';
+      tCtx.fillRect(410, 0, 35, 600);
+      
+      tCtx.fillStyle = '#10b981';
+      tCtx.beginPath();
+      tCtx.arc(140, 340, 10, 0, Math.PI * 2);
+      tCtx.fill();
+
+      tCtx.fillStyle = '#3a1e12';
+      tCtx.beginPath();
+      tCtx.arc(280, 210, 85, 0, Math.PI * 2);
+      tCtx.fill();
+
+      tCtx.fillStyle = '#fecdd3';
+      tCtx.beginPath();
+      tCtx.ellipse(290, 230, 50, 60, 0, 0, Math.PI * 2);
+      tCtx.fill();
+
+      tCtx.fillStyle = '#090d16';
+      tCtx.beginPath();
+      tCtx.moveTo(220, 310);
+      tCtx.lineTo(360, 310);
+      tCtx.lineTo(340, 600);
+      tCtx.lineTo(220, 600);
+      tCtx.fill();
+
+      tCtx.fillStyle = '#0284c7';
+      tCtx.fillRect(230, 380, 25, 150);
+
+      sourceImage.src = tempCanvas.toDataURL();
+      sourceImage.onload = () => {
+        initCanvas();
+        requestAnimationFrame(videoLoop);
+      };
+    }
+
+    mediaLoader.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.type.startsWith('video/')) {
+        currentSource = 'video';
+        sourceVideo.src = URL.createObjectURL(file);
+        sourceVideo.play();
+      } else {
+        currentSource = 'image';
+        sourceImage = new Image();
+        sourceImage.onload = () => {
+          initCanvas();
+        };
+        sourceImage.src = URL.createObjectURL(file);
+      }
+    });
+
+    function initCanvas() {
+      canvas.width = 600;
+      canvas.height = 700;
+      
+      const matrixSize = parseInt(document.getElementById('matrixSizeSlider').value);
+      const columns = Math.floor(canvas.width / matrixSize);
+      
+      rainDrops = [];
+      for (let i = 0; i < columns; i++) {
+        rainDrops[i] = Math.floor(Math.random() * -50);
+      }
+    }
+
+    function updateSettings() {
+      initCanvas();
+    }
+
+    function videoLoop() {
+      frameCount++;
+      updateTimeCode();
+
+      const motion = document.getElementById('cameraMotion').value;
+      const theme = document.getElementById('videoTheme').value;
+      const codeType = document.getElementById('codeType').value;
+      const matrixSize = parseInt(document.getElementById('matrixSizeSlider').value);
+      const speed = parseInt(document.getElementById('rainSpeedSlider').value);
+      const glitchLevel = parseInt(document.getElementById('glitchSlider').value);
+
+      // Hitung gerakan kamera
+      if (motion === 'panZoom') {
+        panX = Math.sin(frameCount * 0.02) * 20;
+        panY = Math.cos(frameCount * 0.015) * 15;
+        zoomScale = 1.0 + Math.sin(frameCount * 0.01) * 0.08;
+      } else if (motion === 'cctv') {
+        panX = (Math.random() - 0.5) * 4;
+        panY = (Math.random() - 0.5) * 4;
+        zoomScale = 1.02;
+      } else if (motion === 'glitchBlink') {
+        panX = (Math.random() < 0.1) ? (Math.random() - 0.5) * 30 : 0;
+        panY = 0;
+        zoomScale = 1.0;
+      } else {
+        panX = 0; panY = 0; zoomScale = 1.0;
+      }
+
+      // Sample gambar/video
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = canvas.width;
+      sampleCanvas.height = canvas.height;
+      const sCtx = sampleCanvas.getContext('2d');
+
+      sCtx.save();
+      sCtx.translate(canvas.width / 2 + panX, canvas.height / 2 + panY);
+      sCtx.scale(zoomScale, zoomScale);
+
+      if (currentSource === 'video' && sourceVideo.readyState >= 2) {
+        sCtx.drawImage(sourceVideo, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+      } else {
+        sCtx.drawImage(sourceImage, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
+      }
+      sCtx.restore();
+
+      const pixelData = sCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+      // Render ke Canvas Utama
+      ctx.fillStyle = '#030308';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = `${matrixSize}px monospace`;
+
+      const cols = Math.floor(canvas.width / matrixSize);
+      const rows = Math.floor(canvas.height / matrixSize);
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const pxX = x * matrixSize;
+          const pxY = y * matrixSize;
+          const imgIndex = (pxY * canvas.width + pxX) * 4;
+
+          const r = pixelData[imgIndex] || 0;
+          const g = pixelData[imgIndex + 1] || 0;
+          const b = pixelData[imgIndex + 2] || 0;
+          const brightness = (r + g + b) / 3;
+
+          const char = getRandomChar(codeType);
+
+          if (theme === 'matrixGreen') {
+            const alpha = brightness / 255;
+            ctx.fillStyle = `rgba(0, ${Math.min(255, brightness + 80)}, ${brightness * 0.4}, ${alpha})`;
+          } else if (theme === 'cyberpunk') {
+            ctx.fillStyle = `rgb(${r * 1.2}, ${g * 0.4}, ${Math.max(100, b * 1.5)})`;
+          } else if (theme === 'thermal') {
+            ctx.fillStyle = `hsl(${240 - (brightness / 255) * 240}, 100%, 50%)`;
+          } else {
+            ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+          }
+
+          if (brightness > 20) {
+            ctx.fillText(char, pxX, pxY);
+          }
+        }
+      }
+
+      // Efek Hujan Kode
+      ctx.fillStyle = '#00ffcc';
+      for (let i = 0; i < rainDrops.length; i++) {
+        const char = getRandomChar(codeType);
+        const rx = i * matrixSize;
+        const ry = rainDrops[i] * matrixSize;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(char, rx, ry);
         
-        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center relative z-20">
-            
-            <!-- Logo Area Sederhana (Logo kecil di header) -->
-            <div class="w-16 h-16 p-1 rounded-md">
-                <img src="https://files.catbox.moe/j7v73n.gif" alt="Logo Warkop Don Moriz" class="w-full h-full object-contain">
-            </div>
-            
+        ctx.fillStyle = 'rgba(0, 255, 150, 0.8)';
+        ctx.fillText(char, rx, ry - matrixSize);
+
+        if (ry > canvas.height && Math.random() > 0.975) {
+          rainDrops[i] = 0;
+        }
+        rainDrops[i] += speed * 0.4;
+      }
+
+      // Efek Glitch
+      if (glitchLevel > 0 && Math.random() < glitchLevel * 0.15) {
+        const glitchY = Math.floor(Math.random() * canvas.height);
+        const glitchH = Math.floor(Math.random() * 20) + 5;
+        const slice = ctx.getImageData(0, glitchY, canvas.width, glitchH);
+        ctx.putImageData(slice, (Math.random() - 0.5) * 40, glitchY);
+      }
+
+      requestAnimationFrame(videoLoop);
+    }
+
+    function updateTimeCode() {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const secs = String(elapsed % 60).padStart(2, '0');
+      timecodeText.innerText = `${mins}:${secs}`;
+    }
+
+    function toggleRecording() {
+      if (!isRecording) {
+        startRecording();
+      } else {
+        stopRecording();
+      }
+    }
+
+    function startRecording() {
+      recordedChunks = [];
+      const stream = canvas.captureStream(30);
+      
+      try {
+        mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      } catch (e) {
+        alert("Browser tidak mendukung perekaman video WebM.");
+        return;
+      }
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'rekaman-matrix.webm';
+        a.click();
+        statusText.innerText = "Video tersimpan!";
+      };
+
+      mediaRecorder.start();
+      isRecording = true;
+      document.getElementById('btnRecord').innerText = "■ Hentikan & Simpan Rekaman";
+      statusText.innerText = "Merekam...";
+    }
+
+    function stopRecording() {
+      if (mediaRecorder) {
+        mediaRecorder.stop();
+        isRecording = false;
+        document.getElementById('btnRecord').innerText = "● Rekam Hasil Video (.webm)";
+      }
+    }
+
+    window.onload = loadDefaultImage;
+  </script>
+</body>
+</htm            
             <!-- Navigasi Desktop (SUDAH DIURUTKAN) -->
             <nav class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
                 <a href="#tentang" class="animated-link text-white/90 nav-link">Tentang Kami</a>
